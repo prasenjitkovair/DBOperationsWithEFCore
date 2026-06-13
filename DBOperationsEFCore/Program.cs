@@ -1,4 +1,7 @@
 
+using DBOperationsEFCore.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace DBOperationsEFCore
 {
     public class Program
@@ -7,7 +10,12 @@ namespace DBOperationsEFCore
         {
             var builder = WebApplication.CreateBuilder(args);
 
+
+
             // Add services to the container.
+
+            builder.Services.AddDbContext<AppDBContext>(options => options.UseSqlServer(
+                builder.Configuration.GetConnectionString("AppDb")));
 
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
